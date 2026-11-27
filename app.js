@@ -25,18 +25,28 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const desktop = () => innerWidth > 900;
   const G = window.gsap;
-  if (G) G.registerPlugin(ScrollTrigger);
+  const touch = matchMedia("(hover: none), (pointer: coarse)").matches;
+  if (G) {
+    G.registerPlugin(ScrollTrigger);
+    // phones: the address bar hiding/showing fires resize events — never recalculate for those
+    ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: "visibilitychange,DOMContentLoaded,load" });
+    G.ticker.lagSmoothing(0); // keep animation timing exact even if the phone drops frames
+  }
 
   /* ---------- Smooth scroll ---------- */
   let lenis = null;
-  if (window.Lenis && G && !reduce) {
+  if (window.Lenis && G && !reduce && !touch) {
     lenis = new Lenis({ duration: 1.2, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
     lenis.on("scroll", ScrollTrigger.update);
     G.ticker.add(t => lenis.raf(t * 1000));
     G.ticker.lagSmoothing(0);
   }
   const lockScroll = on => { document.body.classList.toggle("lock", on); lenis && (on ? lenis.stop() : lenis.start()); };
-  const scrollTo = t => { if (lenis) lenis.scrollTo(t, { offset: typeof t === "string" ? -70 : 0, duration: 1.6 }); else (typeof t === "string" ? $(t)?.scrollIntoView({ behavior: "smooth" }) : scrollTo({ top: t })); };
+  const scrollTo = t => {
+    if (lenis) return lenis.scrollTo(t, { offset: typeof t === "string" ? -70 : 0, duration: 1.6 });
+    const y = typeof t === "string" ? ($(t) ? $(t).getBoundingClientRect().top + window.scrollY - 64 : 0) : t;
+    window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  };
   ["#pp", "#cartBody", "#coBox", "#search", "#mmenu"].forEach(s => $(s)?.setAttribute("data-lenis-prevent", ""));
 
   /* ---------- Icons ---------- */
@@ -421,7 +431,13 @@
     f.classList.toggle("static", !curtain);
     document.documentElement.style.setProperty("--ftrH", curtain ? h + "px" : "0px");
   };
-  setFtr(); addEventListener("resize", () => { setFtr(); G && ScrollTrigger.refresh(); });
+  setFtr();
+  let lastW = innerWidth, rT;
+  addEventListener("resize", () => {
+    if (innerWidth === lastW) return; // height-only change = mobile address bar
+    lastW = innerWidth; clearTimeout(rT);
+    rT = setTimeout(() => { setFtr(); G && ScrollTrigger.refresh(); }, 250);
+  });
 
   /* ==========================================================
      NO-ANIMATION FALLBACK
@@ -502,8 +518,13 @@
   const brand = $("#brand");
   const brandImg = brand.querySelector("img");
   const baseH = () => desktop() ? 56 : 42;
-  G.fromTo(brand, { y: () => innerHeight * (desktop() ? .15 : .19) }, { y: 0, ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: .6, invalidateOnRefresh: true } });
-  G.fromTo(brandImg, { height: () => Math.min(baseH() * (desktop() ? 3.6 : 2.5), innerHeight * .24) }, { height: () => baseH(), ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: .6, invalidateOnRefresh: true } });
+  const bigH = () => Math.min(baseH() * (desktop() ? 3.6 : 2.5), innerHeight * .24);
+  // logo drawn at its big size and scaled DOWN (sharp, and no layout work while scrolling)
+  const sizeLogo = () => { brandImg.style.height = bigH() + "px"; };
+  sizeLogo(); ScrollTrigger.addEventListener("refreshInit", sizeLogo);
+  G.set(brandImg, { xPercent: -50, transformOrigin: "50% 0" });
+  G.fromTo(brand, { y: () => innerHeight * (desktop() ? .15 : .19) }, { y: 0, ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: touch ? true : .6, invalidateOnRefresh: true } });
+  G.fromTo(brandImg, { scale: 1 }, { scale: () => baseH() / bigH(), ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: touch ? true : .6, invalidateOnRefresh: true } });
   G.to(".hero__slides", { yPercent: 18, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
   G.to(".hero__content", { yPercent: -40, opacity: 0, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "70% top", scrub: true } });
 
@@ -615,4 +636,5 @@
   G.from(".ftr__logo", { yPercent: 40, opacity: 0, ease: "none", scrollTrigger: { trigger: ".ig", start: "bottom bottom", end: () => "+=" + $("#ftr").offsetHeight, scrub: true } });
 
   addEventListener("load", () => ScrollTrigger.refresh());
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
