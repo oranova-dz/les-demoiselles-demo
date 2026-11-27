@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Espace boutique — Les Demoiselles</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f8f3ee;--paper:#fffdfa;--ink:#141112;--muted:#6f6763;--rose:#b9546f;--blush:#f3dde3;--line:rgba(20,17,18,.1);--gold:#c99a2e;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivory);color:var(--ink);font:400 15px/1.5 Jost,system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#e9e2dc;padding:28px 18px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+aside img{width:150px;filter:invert(1);margin:0 0 30px 10px}
+aside button{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;text-align:left;color:#bdb4ad;transition:background .3s,color .3s}
+aside button:hover{color:#fff}
+aside button.on{background:rgba(255,255,255,.08);color:#fff}
+aside button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.5}
+aside .n{margin-left:auto;background:var(--rose);color:#fff;border-radius:9px;font-size:11px;padding:1px 8px}
+aside .bottom{margin-top:auto;font-size:12px;color:#8d847e;padding:0 14px}
+aside .bottom a{color:#e6a9b9}
+main{padding:34px clamp(16px,3vw,44px);min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+h1{font:400 42px/1 "Bodoni Moda",serif}
+h1 em{color:var(--rose)}
+.top p{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px}
+.pill.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.kpi{background:var(--paper);border-radius:14px;padding:22px;border:1px solid var(--line);opacity:0;transform:translateY(16px);animation:up .7s var(--ease) forwards}
+.kpi:nth-child(2){animation-delay:.07s}.kpi:nth-child(3){animation-delay:.14s}.kpi:nth-child(4){animation-delay:.21s}
+@keyframes up{to{opacity:1;transform:none}}
+.kpi span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font:400 36px/1.1 "Bodoni Moda",serif;margin:8px 0 4px}
+.kpi small{color:#2f8a5b;font-size:13px}
+.panel{background:var(--paper);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.panel h2{font:400 26px/1 "Bodoni Moda",serif;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.panel h2 .tabs{display:flex;gap:6px;font:400 13px Jost}
+.tabs button{padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-bottom:24px}
+.chart{padding:20px 22px 16px;display:flex;align-items:flex-end;gap:10px;height:230px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;font-size:12px;color:var(--muted)}
+.chart i{width:100%;max-width:38px;border-radius:6px 6px 2px 2px;background:#e9c3ce;transform-origin:bottom;animation:grow 1s var(--ease) both}
+.chart div:last-child i{background:var(--rose)}
+@keyframes grow{from{transform:scaleY(0)}}
+.top5{padding:8px 22px 14px}
+.top5 div{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.top5 div:last-child{border:0}
+.top5 img{width:44px;height:56px;object-fit:cover;border-radius:6px}
+.top5 small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:12px 22px;background:var(--ivory)}
+td{padding:14px 22px;border-top:1px solid var(--line);vertical-align:middle}
+tr.new td{animation:flash 2.4s var(--ease)}
+@keyframes flash{0%,40%{background:var(--blush)}}
+td small{display:block;color:var(--muted)}
+.st{appearance:none;border:0;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:500;cursor:pointer}
+.st[data-v="Nouvelle"]{background:#fdecd2;color:#9a5b00}
+.st[data-v="Confirmée"]{background:#e3edfb;color:#2556a8}
+.st[data-v="Expédiée"]{background:#efe5fb;color:#6b3fb0}
+.st[data-v="Livrée"]{background:#dff3e7;color:#227148}
+.st[data-v="Annulée"]{background:#f3e3e3;color:#9c2b2b}
+.mini{display:flex}
+.mini img{width:30px;height:38px;object-fit:cover;border-radius:4px;border:2px solid var(--paper);margin-left:-8px}
+.mini img:first-child{margin-left:0}
+.wa{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#25d366}
+.wa svg{width:17px;height:17px;fill:#fff}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:22px}
+.prod{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.prod img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+.prod div{padding:14px}
+.prod b{font:400 21px/1.1 "Bodoni Moda",serif;display:block}
+.prod .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.prod input[type=number]{width:96px;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.sw{position:relative;width:42px;height:24px;border-radius:12px;background:#ddd;transition:background .3s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.sw.on{background:#2f8a5b}
+.sw.on::after{transform:translateX(18px)}
+.prod.off img{filter:grayscale(1);opacity:.5}
+.prod small{color:var(--muted);font-size:12px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.view{display:none}
+.view.on{display:block;animation:up .5s var(--ease)}
+.demo{background:var(--blush);border-radius:12px;padding:12px 18px;font-size:13px;margin-bottom:22px}
+.scroll{overflow-x:auto}
+@media(max-width:1000px){.kpis{grid-template-columns:1fr 1fr}.row2{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  aside{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:10px 12px;overflow-x:auto}
+  aside img{width:96px;margin:0 8px 0 0}
+  aside button{padding:8px 10px;white-space:nowrap}
+  aside button span.l{display:none}
+  aside .bottom{display:none}
+  h1{font-size:34px}
+  th,td{padding:12px 14px}
+  .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <img src="img/logo-les-demoiselles.svg" alt="Les Demoiselles">
+    <button class="on" data-v="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="l">Tableau de bord</span></button>
+    <button data-v="orders"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="l">Commandes</span><span class="n" id="nNew">0</span></button>
+    <button data-v="prods"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span class="l">Produits</span></button>
+    <a class="pill ghost" href="index.html" style="margin-top:14px;justify-content:center;background:transparent;color:#e9e2dc;border-color:rgba(255,255,255,.2)">Voir la boutique ↗</a>
+    <div class="bottom">Démo réalisée par <a href="https://oranova-agency.com/" target="_blank" rel="noopener">Oranova</a></div>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div><h1 id="hello">Bonjour <em>Les Demoiselles</em></h1><p id="today"></p></div>
+      <a class="pill" href="index.html#boutique">+ Passer une commande test</a>
+    </div>
+    <div class="demo">Démonstration : passez une commande sur la boutique, elle apparaît ici instantanément. En version finale, vous recevez aussi une notification WhatsApp à chaque commande.</div>
+
+    <section class="view on" id="v-dash">
+      <div class="kpis" id="kpis"></div>
+      <div class="row2">
+        <div class="panel"><h2>Ventes des 7 derniers jours</h2><div class="chart" id="chart"></div></div>
+        <div class="panel"><h2>Meilleures ventes</h2><div class="top5" id="top5"></div></div>
+      </div>
+      <div class="panel"><h2>Dernières commandes</h2><div class="scroll"><table id="lastT"></table></div></div>
+    </section>
+
+    <section class="view" id="v-orders">
+      <div class="panel"><h2>Commandes <span class="tabs" id="tabs"></span></h2><div class="scroll"><table id="ordT"></table></div></div>
+    </section>
+
+    <section class="view" id="v-prods">
+      <div class="panel"><h2>Produits <span style="font:400 14px Jost;color:var(--muted)">Prix et disponibilité modifiables</span></h2><div class="prods" id="prods"></div></div>
+    </section>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.LD, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const byId = Object.fromEntries(D.products.map(p => [p.id, p]));
+  const fmt = n => n.toLocaleString("fr-FR").replace(/ | /g, " ") + " DA";
+  const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+  const STATUSES = ["Nouvelle", "Confirmée", "Expédiée", "Livrée", "Annulée"];
+  const WA = '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.3c0-.1-.2-.2-.4-.3z"/></svg>';
+
+  // Commandes d'exemple (fictives) pour la démo
+  const now = Date.now(), day = 864e5;
+  const seed = [
+    ["LD-1042", 0.2, "Meriem B.", "0555 •• •• 21", "Oran", "Bir El Djir", "Domicile", [["p01", "M", 1]], "Confirmée"],
+    ["LD-1041", 0.9, "Sabrina A.", "0661 •• •• 07", "Alger", "Hydra", "Stop-desk", [["p09", "S", 1], ["p06", "S", 1]], "Expédiée"],
+    ["LD-1040", 1.4, "Kenza T.", "0770 •• •• 48", "Tlemcen", "Mansourah", "Domicile", [["p03", "L", 1]], "Expédiée"],
+    ["LD-1039", 2.3, "Rania M.", "0552 •• •• 90", "Oran", "Es Senia", "Domicile", [["p07", "M", 1], ["p11", "M", 1]], "Livrée"],
+    ["LD-1038", 3.1, "Yasmine L.", "0698 •• •• 33", "Constantine", "El Khroub", "Stop-desk", [["p12", "M", 1]], "Livrée"],
+    ["LD-1037", 4.2, "Nadia H.", "0540 •• •• 12", "Mostaganem", "Mostaganem", "Domicile", [["p05", "L", 1]], "Livrée"],
+    ["LD-1036", 4.8, "Lina R.", "0779 •• •• 64", "Sétif", "El Eulma", "Stop-desk", [["p10", "S", 1]], "Annulée"],
+    ["LD-1035", 5.5, "Amina K.", "0557 •• •• 80", "Oran", "Oran", "Domicile", [["p14", "M", 1], ["p15", "M", 1]], "Livrée"],
+    ["LD-1034", 6.3, "Selma D.", "0662 •• •• 19", "Sidi Bel Abbès", "Sidi Bel Abbès", "Domicile", [["p02", "M", 1]], "Livrée"]
+  ].map(([ref, ago, name, phone, wilaya, commune, mode, items, status]) => {
+    const it = items.map(([id, size, qty]) => ({ id, size, qty, name: byId[id].name, price: byId[id].price }));
+    const st = it.reduce((s, i) => s + i.price * i.qty, 0), sh = st >= D.freeShip ? 0 : D.ship(wilaya)[mode === "Domicile" ? 0 : 1];
+    return { ref, date: new Date(now - ago * day).toISOString(), name, phone, wilaya, commune, mode, items: it, subtotal: st, ship: sh, total: st + sh, status, demo: true };
+  });
+  let real = store.get("ld_orders", []);
+  const statusOverrides = store.get("ld_status", {});
+  const all = () => [...real, ...seed].map(o => ({ ...o, status: statusOverrides[o.ref] || o.status }));
+  const prodState = store.get("ld_prods", {});
+
+  $("#today").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+  const when = d => { const m = Math.round((now - new Date(d)) / 6e4); return m < 60 ? `il y a ${Math.max(1, m)} min` : m < 1440 ? `il y a ${Math.round(m / 60)} h` : new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }); };
+  const row = o => `<tr class="${o.demo ? "" : "new"}">
+    <td><b>${o.ref}</b><small>${when(o.date)}</small></td>
+    <td>${o.name}<small>${o.phone}</small></td>
+    <td class="hide-m">${o.wilaya}<small>${o.commune} · ${o.mode}</small></td>
+    <td class="hide-m"><div class="mini">${o.items.map(i => `<img src="img/photos/${i.id}.webp" alt="" title="${i.name} (${i.size})">`).join("")}</div></td>
+    <td><b>${fmt(o.total)}</b><small>${o.ship ? "dont livraison " + fmt(o.ship) : "livraison offerte"}</small></td>
+    <td><select class="st" data-ref="${o.ref}" data-v="${o.status}">${STATUSES.map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+    <td>${o.demo ? `<span class="wa" style="opacity:.35">${WA}</span>` : `<a class="wa" target="_blank" rel="noopener" href="https://wa.me/213${o.phone.replace(/\D/g, "").replace(/^0/, "")}?text=${encodeURIComponent(`Bonjour ${o.name.split(" ")[0]}, ici Les Demoiselles. Votre commande ${o.ref} (${fmt(o.total)}) est confirmée, livraison sous 24 – 72 h. Merci !`)}" title="Confirmer par WhatsApp">${WA}</a>`}</td></tr>`;
+  const head = `<tr><th>Commande</th><th>Cliente</th><th class="hide-m">Livraison</th><th class="hide-m">Articles</th><th>Total</th><th>Statut</th><th></th></tr>`;
+
+  let tab = "Toutes";
+  const render = () => {
+    const o = all(), ok = o.filter(x => x.status !== "Annulée");
+    const ca = ok.reduce((s, x) => s + x.total, 0);
+    const nNew = o.filter(x => x.status === "Nouvelle").length;
+    $("#nNew").textContent = nNew; $("#nNew").style.display = nNew ? "" : "none";
+    const items = ok.reduce((s, x) => s + x.items.reduce((a, i) => a + i.qty, 0), 0);
+    $("#kpis").innerHTML = [
+      ["Chiffre d'affaires", fmt(ca), "7 derniers jours"],
+      ["Commandes", o.length, `${nNew} à confirmer`],
+      ["Panier moyen", fmt(Math.round(ca / Math.max(1, ok.length))), "par commande"],
+      ["Pièces vendues", items, "hors annulations"]
+    ].map(([a, b, c]) => `<div class="kpi"><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join("");
+    // chart
+    const days = [...Array(7)].map((_, i) => { const d = new Date(now - (6 - i) * day); return { k: d.toDateString(), l: d.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", ""), v: 0 }; });
+    ok.forEach(x => { const d = days.find(y => y.k === new Date(x.date).toDateString()); if (d) d.v += x.total; });
+    const max = Math.max(...days.map(d => d.v), 1);
+    $("#chart").innerHTML = days.map((d, i) => `<div><small style="color:var(--ink)">${d.v ? Math.round(d.v / 1000) + "k" : ""}</small><i style="height:${Math.max(4, d.v / max * 150)}px;animation-delay:${i * .06}s"></i>${d.l}</div>`).join("");
+    // top
+    const cnt = {}; ok.forEach(x => x.items.forEach(i => cnt[i.id] = (cnt[i.id] || 0) + i.qty));
+    $("#top5").innerHTML = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([id, n]) => `<div><img src="img/photos/${id}.webp" alt=""><span>${byId[id].name}<br><small>${fmt(byId[id].price)}</small></span><b>${n} vendue${n > 1 ? "s" : ""}</b></div>`).join("");
+    $("#lastT").innerHTML = head + o.slice(0, 5).map(row).join("");
+    $("#tabs").innerHTML = ["Toutes", ...STATUSES].map(s => `<button class="${s === tab ? "on" : ""}" data-tab="${s}">${s}</button>`).join("");
+    const f = o.filter(x => tab === "Toutes" || x.status === tab);
+    $("#ordT").innerHTML = f.length ? head + f.map(row).join("") : `<tr><td class="empty">Aucune commande « ${tab} »</td></tr>`;
+    // products
+    $("#prods").innerHTML = D.products.map(p => { const s = prodState[p.id] || {}; const on = s.on !== false; return `
+      <div class="prod ${on ? "" : "off"}"><img src="img/photos/${p.id}.webp" alt=""><div><b>${p.name}</b><small>${p.color} · ${D.categories.find(c => c.id === p.cat).name}</small>
+      <div class="pr"><input type="number" step="100" value="${s.price || p.price}" data-price="${p.id}" aria-label="Prix"><button class="sw ${on ? "on" : ""}" data-sw="${p.id}" aria-label="En stock"></button></div>
+      <small>${on ? "En ligne · en stock" : "Masqué · rupture"}</small></div></div>`; }).join("");
+  };
+  render();
+
+  document.addEventListener("change", e => {
+    const s = e.target.closest(".st");
+    if (s) { statusOverrides[s.dataset.ref] = s.value; store.set("ld_status", statusOverrides); s.dataset.v = s.value; setTimeout(render, 200); }
+    const pr = e.target.closest("[data-price]");
+    if (pr) { prodState[pr.dataset.price] = { ...(prodState[pr.dataset.price] || {}), price: +pr.value }; store.set("ld_prods", prodState); }
+  });
+  document.addEventListener("click", e => {
+    const v = e.target.closest("aside [data-v]");
+    if (v) { $$("aside [data-v]").forEach(b => b.classList.toggle("on", b === v)); $$(".view").forEach(x => x.classList.toggle("on", x.id === "v-" + v.dataset.v)); scrollTo(0, 0); }
+    const t = e.target.closest("[data-tab]"); if (t) { tab = t.dataset.tab; render(); }
+    const sw = e.target.closest("[data-sw]");
+    if (sw) { const id = sw.dataset.sw; const cur = (prodState[id] || {}).on !== false; prodState[id] = { ...(prodState[id] || {}), on: !cur }; store.set("ld_prods", prodState); render(); }
+  });
+  addEventListener("storage", () => { real = store.get("ld_orders", []); render(); });
+})();
+</script>
+</body>
+</html>
