@@ -502,8 +502,8 @@
   const brand = $("#brand");
   const brandImg = brand.querySelector("img");
   const baseH = () => desktop() ? 56 : 42;
-  G.fromTo(brand, { y: () => innerHeight * (desktop() ? .2 : .19) }, { y: 0, ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: .6, invalidateOnRefresh: true } });
-  G.fromTo(brandImg, { height: () => baseH() * (desktop() ? 3.6 : 2.5) }, { height: () => baseH(), ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: .6, invalidateOnRefresh: true } });
+  G.fromTo(brand, { y: () => innerHeight * (desktop() ? .15 : .19) }, { y: 0, ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: .6, invalidateOnRefresh: true } });
+  G.fromTo(brandImg, { height: () => Math.min(baseH() * (desktop() ? 3.6 : 2.5), innerHeight * .24) }, { height: () => baseH(), ease: "none", immediateRender: true, scrollTrigger: { start: 0, end: () => innerHeight * .55, scrub: .6, invalidateOnRefresh: true } });
   G.to(".hero__slides", { yPercent: 18, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
   G.to(".hero__content", { yPercent: -40, opacity: 0, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "70% top", scrub: true } });
 
